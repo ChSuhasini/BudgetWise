@@ -1,3 +1,5 @@
+namespace BudgetWise.Models;
+
 public enum Category
 {
     Food,

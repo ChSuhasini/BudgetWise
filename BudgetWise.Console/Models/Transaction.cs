@@ -1,3 +1,7 @@
+
+
+namespace BudgetWise.Models;
+
 public class Transaction
 {
     public int Id { get; set; }

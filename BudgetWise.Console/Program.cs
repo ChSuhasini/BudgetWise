@@ -1,5 +1,7 @@
-﻿bool isRunning = true;
-
+﻿
+using BudgetWise.Models;
+bool isRunning = true;
+List<Transaction> transactions = new();
 while (isRunning)
 {
     
@@ -18,6 +20,29 @@ while (isRunning)
             break;
         case "2":
             Console.WriteLine("Expenses PlaceHolder.");
+            Console.Write("Enter Description: ");
+            string? description = Console.ReadLine();
+
+            Console.Write("Enter Amount: ");
+            string? amountInput = Console.ReadLine();
+
+            if (!decimal.TryParse(amountInput, out decimal amount))
+            {
+                Console.WriteLine("Invalid amount. Please enter a valid decimal number.");
+                break;
+            }
+
+            Transaction  transaction = new Transaction(
+                description, 
+                amount,
+                Category.Food,
+                PaymentMethod.Cash,
+                TransactionType.Expense,
+                DateTime.Now);
+            transactions.Add(transaction);
+            Console.WriteLine("Expense added successfully.");
+            Console.WriteLine($"Total transactions: {transactions.Count}");
+            Console.WriteLine();
             break;
         case "3":
             Console.WriteLine("View Transactions.");
