@@ -1,57 +1,102 @@
-﻿
-using BudgetWise.Models;
-bool isRunning = true;
+﻿using BudgetWise.Models;
+
 List<Transaction> transactions = new();
+
+bool isRunning = true;
+
 while (isRunning)
 {
-    
     Console.WriteLine("Please choose from Menu Card:");
     Console.WriteLine("1. Add Income");
-    Console.WriteLine("2.Add  Expenses");
+    Console.WriteLine("2. Add Expenses");
     Console.WriteLine("3. View Transactions");
     Console.WriteLine("4. Calculate Balance");
     Console.WriteLine("5. Exit");
     Console.Write("Choose an option: ");
+
     string? choice = Console.ReadLine();
-    switch(choice)
+
+    switch (choice)
     {
         case "1":
-            Console.WriteLine("Income PlaceHolder.");
+            AddIncome(transactions);
             break;
+
         case "2":
-            Console.WriteLine("Expenses PlaceHolder.");
-            Console.Write("Enter Description: ");
-            string? description = Console.ReadLine();
-
-            Console.Write("Enter Amount: ");
-            string? amountInput = Console.ReadLine();
-
-            if (!decimal.TryParse(amountInput, out decimal amount))
-            {
-                Console.WriteLine("Invalid amount. Please enter a valid decimal number.");
-                break;
-            }
-
-            Transaction  expensetransaction = new Transaction(
-                description, 
-                amount,
-                Category.Food,
-                PaymentMethod.Cash,
-                TransactionType.Expense,
-                DateTime.Now);
-            transactions.Add(expensetransaction);
-            Console.WriteLine("Expense added successfully.");
-            Console.WriteLine($"Total transactions: {transactions.Count}");
-            Console.WriteLine();
+            AddExpense(transactions);
             break;
+
         case "3":
-            foreach (Transaction item in transactions)
-            {
-                Console.WriteLine($"{item.Description} - ${item.Amount}");
-            }
+            ViewTransactions(transactions);
             break;
- 
+
         case "4":
+            CalculateBalance(transactions);
+            break;
+
+        case "5":
+            isRunning = false;
+            Console.WriteLine("Goodbye!");
+            break;
+
+        default:
+            Console.WriteLine("Invalid choice.");
+            break;
+    }
+}
+
+// =======================
+// Methods
+// =======================
+
+static void AddExpense(List<Transaction> transactions)
+{
+    Console.Write("Enter Description: ");
+    string? description = Console.ReadLine();
+
+    Console.Write("Enter Amount: ");
+    string? amountInput = Console.ReadLine();
+
+    if (!decimal.TryParse(amountInput, out decimal amount))
+    {
+        Console.WriteLine("Invalid amount. Please enter a valid decimal number.");
+        return;
+    }
+
+    Transaction expenseTransaction = new Transaction(
+        description ?? "",
+        amount,
+        Category.Food,
+        PaymentMethod.Cash,
+        TransactionType.Expense,
+        DateTime.Now);
+
+    transactions.Add(expenseTransaction);
+
+    Console.WriteLine("Expense added successfully.");
+    Console.WriteLine($"Total transactions: {transactions.Count}");
+    Console.WriteLine();
+}
+
+
+static void ViewTransactions(List<Transaction> transactions)
+{
+    if (transactions.Count == 0)
+    {
+        Console.WriteLine("No transactions to display.");
+        return;
+    }
+
+    foreach (Transaction item in transactions)
+    {
+        Console.WriteLine($"{item.Description} - ${item.Amount}");
+    }
+
+    Console.WriteLine();
+     }
+
+static void CalculateBalance(List<Transaction> transactions)
+{
     decimal totalIncome = 0;
     decimal totalExpenses = 0;
 
@@ -73,14 +118,33 @@ while (isRunning)
     Console.WriteLine($"Total Expenses: ${totalExpenses}");
     Console.WriteLine($"Balance: ${balance}");
     Console.WriteLine();
+}
+ 
+static void AddIncome(List<Transaction> transactions)
+{
+    Console.Write("Enter Description: ");
+    string? description = Console.ReadLine();
 
-    break;
-        case "5":
-            isRunning = false;
-            Console.WriteLine("Exiting the application. Goodbye!");
-            break;
-        default:
-            Console.WriteLine("Invalid choice. Please choose between 1 and 5.");
-            break;
+    Console.Write("Enter Amount: ");
+    string? amountInput = Console.ReadLine();
+
+    if (!decimal.TryParse(amountInput, out decimal amount))
+    {
+        Console.WriteLine("Invalid amount. Please enter a valid decimal number.");
+        return;
     }
+
+    Transaction incomeTransaction = new Transaction(
+        description ?? "",
+        amount,
+        Category.Income,
+        PaymentMethod.Cash,
+        TransactionType.Income,
+        DateTime.Now);
+
+    transactions.Add(incomeTransaction);
+
+    Console.WriteLine("Income added successfully.");
+    Console.WriteLine($"Total transactions: {transactions.Count}");
+    Console.WriteLine();
 }

@@ -11,5 +11,7 @@ public enum Category
     Utilities,
     Education,
     Shopping,
+
+    Income,
     Other
 }
