@@ -32,14 +32,14 @@ while (isRunning)
                 break;
             }
 
-            Transaction  transaction = new Transaction(
+            Transaction  expensetransaction = new Transaction(
                 description, 
                 amount,
                 Category.Food,
                 PaymentMethod.Cash,
                 TransactionType.Expense,
                 DateTime.Now);
-            transactions.Add(transaction);
+            transactions.Add(expensetransaction);
             Console.WriteLine("Expense added successfully.");
             Console.WriteLine($"Total transactions: {transactions.Count}");
             Console.WriteLine();
@@ -52,8 +52,29 @@ while (isRunning)
             break;
  
         case "4":
-            Console.WriteLine("Calculate Balance.");
-            break;
+    decimal totalIncome = 0;
+    decimal totalExpenses = 0;
+
+    foreach (Transaction transaction in transactions)
+    {
+        if (transaction.TransactionType == TransactionType.Income)
+        {
+            totalIncome += transaction.Amount;
+        }
+        else if (transaction.TransactionType == TransactionType.Expense)
+        {
+            totalExpenses += transaction.Amount;
+        }
+    }
+
+    decimal balance = totalIncome - totalExpenses;
+
+    Console.WriteLine($"Total Income: ${totalIncome}");
+    Console.WriteLine($"Total Expenses: ${totalExpenses}");
+    Console.WriteLine($"Balance: ${balance}");
+    Console.WriteLine();
+
+    break;
         case "5":
             isRunning = false;
             Console.WriteLine("Exiting the application. Goodbye!");
