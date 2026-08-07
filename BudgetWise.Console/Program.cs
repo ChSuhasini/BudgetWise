@@ -45,8 +45,12 @@ while (isRunning)
             Console.WriteLine();
             break;
         case "3":
-            Console.WriteLine("View Transactions.");
+            foreach (Transaction item in transactions)
+            {
+                Console.WriteLine($"{item.Description} - ${item.Amount}");
+            }
             break;
+ 
         case "4":
             Console.WriteLine("Calculate Balance.");
             break;
