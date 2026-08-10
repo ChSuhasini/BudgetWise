@@ -53,18 +53,35 @@ static void AddExpense(List<Transaction> transactions)
 {
     Console.Write("Enter Description: ");
     string? description = Console.ReadLine();
+    if (string.IsNullOrWhiteSpace(description))
+    {
+        Console.WriteLine("Invalid description. Please enter a valid description.");
+        return;
+    }
 
     Console.Write("Enter Amount: ");
     string? amountInput = Console.ReadLine();
 
+    if (string.IsNullOrWhiteSpace(amountInput))
+    {
+        Console.WriteLine("Invalid amount. Please enter a valid  number.");
+        return;
+    }
+
     if (!decimal.TryParse(amountInput, out decimal amount))
     {
-        Console.WriteLine("Invalid amount. Please enter a valid decimal number.");
+        Console.WriteLine("Invalid amount. Please enter a valid  number.");
+        return;
+    }
+
+    if (amount <= 0)
+    {
+        Console.WriteLine("Invalid amount. Please enter a valid  number.");
         return;
     }
 
     Transaction expenseTransaction = new Transaction(
-        description ?? "",
+        description,
         amount,
         Category.Food,
         PaymentMethod.Cash,
@@ -89,11 +106,15 @@ static void ViewTransactions(List<Transaction> transactions)
 
     foreach (Transaction item in transactions)
     {
-        Console.WriteLine($"{item.Description} - ${item.Amount}");
+        Console.WriteLine($"Description: {item.Description}");
+        Console.WriteLine($"Amount: ${item.Amount}");
+        Console.WriteLine($"Category: {item.Category}");
+        Console.WriteLine($"Payment Method: {item.PaymentMethod}");
+        Console.WriteLine($"Transaction Type: {item.TransactionType}");
+        Console.WriteLine($"Date: {item.Date:dd/MM/yyyy}");
+        Console.WriteLine();
     }
-
-    Console.WriteLine();
-     }
+}
 
 static void CalculateBalance(List<Transaction> transactions)
 {
@@ -125,8 +146,20 @@ static void AddIncome(List<Transaction> transactions)
     Console.Write("Enter Description: ");
     string? description = Console.ReadLine();
 
+    if (string.IsNullOrWhiteSpace(description))
+    {
+        Console.WriteLine("Invalid description. Please enter a valid description.");
+        return;
+    }
+
     Console.Write("Enter Amount: ");
     string? amountInput = Console.ReadLine();
+
+    if (string.IsNullOrWhiteSpace(amountInput))
+    {
+        Console.WriteLine("Invalid amount. Please enter a valid  number.");
+        return;
+    }
 
     if (!decimal.TryParse(amountInput, out decimal amount))
     {
@@ -134,8 +167,14 @@ static void AddIncome(List<Transaction> transactions)
         return;
     }
 
+    if (amount <= 0)
+    {
+        Console.WriteLine("Invalid amount. Please enter a valid decimal number.");
+        return;
+    }
+
     Transaction incomeTransaction = new Transaction(
-        description ?? "",
+        description,
         amount,
         Category.Income,
         PaymentMethod.Cash,
