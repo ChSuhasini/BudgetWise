@@ -11,7 +11,9 @@ while (isRunning)
     Console.WriteLine("2. Add Expenses");
     Console.WriteLine("3. View Transactions");
     Console.WriteLine("4. Calculate Balance");
-    Console.WriteLine("5. Exit");
+    Console.WriteLine("5. Show Largest Expense");
+    Console.WriteLine("6. Show Spending by Category");
+    Console.WriteLine("7. Exit");
     Console.Write("Choose an option: ");
 
     string? choice = Console.ReadLine();
@@ -33,10 +35,15 @@ while (isRunning)
         case "4":
             CalculateBalance(transactions);
             break;
-
         case "5":
+            ShowLargestExpense(transactions);
+            break;
+        case "6":
+            ShowSpendingByCategory(transactions);
+            break;
+        case "7":
             isRunning = false;
-            Console.WriteLine("Goodbye!");
+            Console.WriteLine("Exiting the application. Goodbye!");
             break;
 
         default:
@@ -44,10 +51,6 @@ while (isRunning)
             break;
     }
 }
-
-// =======================
-// Methods
-// =======================
 
 static void AddExpense(List<Transaction> transactions)
 {
@@ -118,20 +121,13 @@ static void ViewTransactions(List<Transaction> transactions)
 
 static void CalculateBalance(List<Transaction> transactions)
 {
-    decimal totalIncome = 0;
-    decimal totalExpenses = 0;
+    decimal totalIncome = transactions
+        .Where(t => t.TransactionType == TransactionType.Income)
+        .Sum(t => t.Amount);
 
-    foreach (Transaction transaction in transactions)
-    {
-        if (transaction.TransactionType == TransactionType.Income)
-        {
-            totalIncome += transaction.Amount;
-        }
-        else if (transaction.TransactionType == TransactionType.Expense)
-        {
-            totalExpenses += transaction.Amount;
-        }
-    }
+    decimal totalExpenses = transactions
+        .Where(t => t.TransactionType == TransactionType.Expense)
+        .Sum(t => t.Amount);
 
     decimal balance = totalIncome - totalExpenses;
 
@@ -140,6 +136,7 @@ static void CalculateBalance(List<Transaction> transactions)
     Console.WriteLine($"Balance: ${balance}");
     Console.WriteLine();
 }
+
  
 static void AddIncome(List<Transaction> transactions)
 {
@@ -185,5 +182,41 @@ static void AddIncome(List<Transaction> transactions)
 
     Console.WriteLine("Income added successfully.");
     Console.WriteLine($"Total transactions: {transactions.Count}");
+    Console.WriteLine();
+}
+
+static void ShowLargestExpense(List<Transaction> transactions)
+{
+    Transaction? largestExpense = transactions
+        .Where(t => t.TransactionType == TransactionType.Expense)
+        .OrderByDescending(t => t.Amount)
+        .FirstOrDefault();
+
+    if (largestExpense != null)
+    {
+        Console.WriteLine(
+            $"Largest Expense: {largestExpense.Description} - ${largestExpense.Amount}");
+    }
+    else
+    {
+        Console.WriteLine("No expenses found.");
+    }
+
+    Console.WriteLine();
+}
+
+static void ShowSpendingByCategory(List<Transaction> transactions)
+{
+    var groups = transactions
+        .Where(t => t.TransactionType == TransactionType.Expense)
+        .GroupBy(t => t.Category);
+
+    foreach (var group in groups)
+    {
+        decimal total = group.Sum(g => g.Amount);
+
+        Console.WriteLine($"{group.Key}: ${total}");
+    }
+
     Console.WriteLine();
 }
